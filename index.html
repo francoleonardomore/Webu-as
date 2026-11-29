@@ -193,7 +193,7 @@
             <div class="colores" id="listaColores"></div>
             <p class="etiqueta-color">Acabado</p>
             <div class="largos" id="listaAcabados"></div>
-            <a class="boton" href="#turnos" id="elegirForma">Quiero esta forma</a>
+            <a class="boton" href="#" id="elegirForma" target="_blank" rel="noopener">💬 Quiero esta forma</a>
           </div>
         </div>
       </div>
@@ -371,6 +371,8 @@
       document.getElementById("formaDesc").textContent = f.d;
       document.getElementById("colorNombre").textContent = col.n;
       document.getElementById("forma").value = f.n + " · largo " + LARGOS[largoSel].toLowerCase() + " · color " + col.n.toLowerCase() + " · acabado " + aca.n.toLowerCase();
+      const msjForma = "Hola! Quisiera solicitar un turno de uñas.\nForma de uña: " + document.getElementById("forma").value + "\n¿Me indican disponibilidad?";
+      document.getElementById("elegirForma").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msjForma);
     }
     document.getElementById("formas").addEventListener("click", e => {
       const bf = e.target.closest(".forma"), bl = e.target.closest(".largo"), bc = e.target.closest(".color"), ba = e.target.closest(".acabado");
