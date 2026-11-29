@@ -53,6 +53,23 @@
     .servicio p{margin:0;color:var(--suave);font-size:.94rem;min-height:48px}
     .precio{display:block;color:var(--rosa-oscuro);font-weight:800;margin-top:16px}
     .nota{text-align:center;color:var(--suave);font-size:.88rem;margin-top:20px}
+
+    /* Selector de forma de uña */
+    .formas{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+    .forma{background:#fff;border:2px solid #f1e1e6;border-radius:16px;padding:14px 6px;cursor:pointer;font:inherit;color:var(--texto);text-align:center;transition:.2s}
+    .forma:hover{transform:translateY(-3px)}
+    .forma svg{width:42px;height:64px;fill:#f3c9d7;stroke:var(--rosa-oscuro);stroke-width:2;stroke-linejoin:round;transition:.2s}
+    .forma span{display:block;font-weight:700;font-size:.82rem;margin-top:8px}
+    .forma.activa{border-color:var(--rosa);background:var(--rosa-claro)}
+    .forma.activa svg{fill:var(--rosa)}
+    .detalle-forma{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;background:#fff;border:1px solid #f1e1e6;border-radius:22px;box-shadow:var(--sombra);padding:26px;margin-top:22px}
+    .detalle-forma svg{width:110px;height:165px;margin:auto;display:block;fill:var(--rosa);stroke:var(--rosa-oscuro);stroke-width:2;stroke-linejoin:round}
+    .detalle-forma h3{font-family:Georgia,serif;font-size:1.6rem;margin:0 0 4px}
+    .detalle-forma p{color:var(--suave);margin:0 0 14px}
+    .largos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .largo{border:1px solid #e8c5d1;background:#fff;color:var(--rosa-oscuro);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
+    .largo.activo{background:var(--rosa-oscuro);color:#fff;border-color:var(--rosa-oscuro)}
+
     .promos{background:linear-gradient(120deg,#f8e8ee,#fff8f5)}
     .promo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:760px;margin:auto}
     .promo{position:relative;background:white;padding:28px 24px;border:2px dashed #e8c5d1;border-radius:20px;text-align:center;box-shadow:var(--sombra)}
@@ -89,6 +106,9 @@
       section{padding:55px 0}
       .servicios{grid-template-columns:1fr}
       .servicio p{min-height:0}
+      .formas{grid-template-columns:repeat(3,1fr)}
+      .detalle-forma{grid-template-columns:1fr;text-align:center}
+      .largos{justify-content:center}
       .promo-grid{grid-template-columns:1fr;gap:26px}
       .fotos{grid-template-columns:repeat(2,1fr);gap:10px}
       .fotos img{height:250px}
@@ -102,7 +122,7 @@
     <div class="contenedor barra">
       <a class="marca" href="#inicio" id="nombreMarca">Nails Studio</a>
       <nav aria-label="Navegación principal">
-        <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#promos">Promos</a><a href="#galeria">Galería</a><a href="#turnos">Turnos</a>
+        <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#formas">Formas</a><a href="#promos">Promos</a><a href="#galeria">Galería</a><a href="#turnos">Turnos</a>
       </nav>
     </div>
   </header>
@@ -138,6 +158,26 @@
           <article class="servicio"><div class="icono">💅</div><h3>Kapping / Esculpidas</h3><p>Refuerzo o extensión para el estilo que buscás.</p><span class="precio">Consultar precio</span></article>
         </div>
         <p class="nota">Consultá por diseños personalizados y nail art.</p>
+      </div>
+    </section>
+
+    <section id="formas">
+      <div class="contenedor">
+        <div class="encabezado">
+          <div class="eyebrow">Armá tu diseño</div>
+          <h2>Elegí la forma de tus uñas</h2>
+          <p>Tocá una forma y un largo, y lo agregamos a tu pedido de turno.</p>
+        </div>
+        <div class="formas" id="listaFormas"></div>
+        <div class="detalle-forma">
+          <svg viewBox="0 0 60 90" aria-hidden="true"><path id="formaGrandePath" d=""/></svg>
+          <div>
+            <h3 id="formaNombre"></h3>
+            <p id="formaDesc"></p>
+            <div class="largos" id="listaLargos"></div>
+            <a class="boton" href="#turnos" id="elegirForma">Quiero esta forma</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -209,6 +249,8 @@
             <option>Promo: 2 soft gel ($25.000, para 2 personas)</option>
             <option>Otro / consultar</option>
           </select>
+          <label for="forma">Forma y largo de uña</label>
+          <input id="forma" name="forma" type="text" placeholder="Elegila arriba en «Formas» (opcional)" readonly>
           <label for="fecha">Fecha preferida</label>
           <input id="fecha" name="fecha" type="date">
           <label for="hora">Horario preferido</label>
@@ -269,14 +311,46 @@
     configurarEnlace("promo1", "Hola! Quisiera reservar la promo de 2 semipermanentes a $16.000 (para 2 personas).");
     configurarEnlace("promo2", "Hola! Quisiera reservar la promo de 2 soft gel a $25.000 (para 2 personas).");
 
+    /* Selector de forma de uña */
+    const FORMAS = [
+      {n:"Cuadrada", d:"Recta, con puntas rectas. Moderna, resistente y fácil de mantener.", p:"M12 86V14Q12 10 16 10H44Q48 10 48 14V86Z"},
+      {n:"Redonda", d:"Punta suave y redondeada. Natural, cómoda y ideal para el día a día.", p:"M12 86V32Q12 10 30 10Q48 10 48 32V86Z"},
+      {n:"Ovalada", d:"Alargada y delicada, estiliza los dedos.", p:"M12 86V36Q12 6 30 6Q48 6 48 36V86Z"},
+      {n:"Almendra", d:"Se afina hacia la punta como una almendra. Elegante y femenina.", p:"M12 86V44Q14 22 30 4Q46 22 48 44V86Z"},
+      {n:"En punta", d:"Stiletto: punta bien afilada. Para un look audaz y llamativo.", p:"M12 86V52L30 2L48 52V86Z"},
+      {n:"Ballerina", d:"Estilo coffin: lados rectos y punta plana. Muy pedida para nail art.", p:"M12 86V40L20 8H40L48 40V86Z"}
+    ];
+    const LARGOS = ["Corto","Medio","Largo"];
+    let formaSel = 0, largoSel = 1;
+
+    function pintarFormas() {
+      document.getElementById("listaFormas").innerHTML = FORMAS.map((f,i) =>
+        `<button type="button" class="forma ${i===formaSel?"activa":""}" data-i="${i}" aria-pressed="${i===formaSel}">
+          <svg viewBox="0 0 60 90" aria-hidden="true"><path d="${f.p}"/></svg><span>${f.n}</span></button>`).join("");
+      document.getElementById("listaLargos").innerHTML = LARGOS.map((l,i) =>
+        `<button type="button" class="largo ${i===largoSel?"activo":""}" data-l="${i}">${l}</button>`).join("");
+      const f = FORMAS[formaSel];
+      document.getElementById("formaGrandePath").setAttribute("d", f.p);
+      document.getElementById("formaNombre").textContent = f.n;
+      document.getElementById("formaDesc").textContent = f.d;
+      document.getElementById("forma").value = f.n + " · largo " + LARGOS[largoSel].toLowerCase();
+    }
+    document.getElementById("formas").addEventListener("click", e => {
+      const bf = e.target.closest(".forma"), bl = e.target.closest(".largo");
+      if (bf) { formaSel = +bf.dataset.i; pintarFormas(); }
+      if (bl) { largoSel = +bl.dataset.l; pintarFormas(); }
+    });
+    pintarFormas();
+
     document.getElementById("formTurno").addEventListener("submit", function(e) {
       e.preventDefault();
       const nombre = document.getElementById("cliente").value.trim();
       const servicio = document.getElementById("servicio").value;
+      const forma = document.getElementById("forma").value || "A definir";
       const fecha = document.getElementById("fecha").value || "A convenir";
       const hora = document.getElementById("hora").value || "A convenir";
       const detalle = document.getElementById("mensaje").value.trim() || "Sin detalles adicionales";
-      const mensaje = `Hola! Soy ${nombre}. Quisiera solicitar un turno.\nServicio: ${servicio}\nFecha preferida: ${fecha}\nHorario: ${hora}\nMensaje: ${detalle}\n¿Me indican disponibilidad?`;
+      const mensaje = `Hola! Soy ${nombre}. Quisiera solicitar un turno.\nServicio: ${servicio}\nForma de uña: ${forma}\nFecha preferida: ${fecha}\nHorario: ${hora}\nMensaje: ${detalle}\n¿Me indican disponibilidad?`;
       const url = enlaceWhatsApp(mensaje);
       if (url) window.open(url, "_blank", "noopener");
     });
