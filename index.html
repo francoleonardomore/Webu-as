@@ -63,12 +63,18 @@
     .forma.activa{border-color:var(--rosa);background:var(--rosa-claro)}
     .forma.activa svg{fill:var(--rosa)}
     .detalle-forma{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;background:#fff;border:1px solid #f1e1e6;border-radius:22px;box-shadow:var(--sombra);padding:26px;margin-top:22px}
-    .detalle-forma svg{width:110px;height:165px;margin:auto;display:block;fill:var(--rosa);stroke:var(--rosa-oscuro);stroke-width:2;stroke-linejoin:round}
+    .detalle-forma svg{width:110px;height:165px;margin:auto;display:block;fill:var(--una,var(--rosa));stroke:var(--rosa-oscuro);stroke-width:2;stroke-linejoin:round;transition:fill .25s}
     .detalle-forma h3{font-family:Georgia,serif;font-size:1.6rem;margin:0 0 4px}
     .detalle-forma p{color:var(--suave);margin:0 0 14px}
     .largos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-    .largo{border:1px solid #e8c5d1;background:#fff;color:var(--rosa-oscuro);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
-    .largo.activo{background:var(--rosa-oscuro);color:#fff;border-color:var(--rosa-oscuro)}
+    .largo,.acabado{border:1px solid #e8c5d1;background:#fff;color:var(--rosa-oscuro);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
+    .largo.activo,.acabado.activo{background:var(--rosa-oscuro);color:#fff;border-color:var(--rosa-oscuro)}
+    .etiqueta-color{font-weight:700;font-size:.88rem;margin:0 0 8px;color:var(--texto)}
+    .etiqueta-color span{color:var(--rosa-oscuro)}
+    .colores{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+    .color{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d9c3cb;cursor:pointer;padding:0;transition:.2s}
+    .color:hover{transform:scale(1.12)}
+    .color.activo{box-shadow:0 0 0 3px var(--rosa-oscuro)}
 
     .promos{background:linear-gradient(120deg,#f8e8ee,#fff8f5)}
     .promo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:760px;margin:auto}
@@ -170,11 +176,23 @@
         </div>
         <div class="formas" id="listaFormas"></div>
         <div class="detalle-forma">
-          <svg viewBox="0 0 60 90" aria-hidden="true"><path id="formaGrandePath" d=""/></svg>
+          <svg viewBox="0 0 60 90" aria-hidden="true">
+            <defs>
+              <linearGradient id="gBrillo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="gGato" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+              <pattern id="pGlitter" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1" fill="#fff"/><circle cx="8" cy="7" r="1.2" fill="#ffe9a8"/><circle cx="5" cy="11" r=".8" fill="#fff"/><circle cx="11" cy="1.5" r=".8" fill="#ffd6e6"/></pattern>
+            </defs>
+            <path id="formaGrandePath" d=""/>
+            <path id="acabadoPath" d="" stroke="none"/>
+          </svg>
           <div>
             <h3 id="formaNombre"></h3>
             <p id="formaDesc"></p>
             <div class="largos" id="listaLargos"></div>
+            <p class="etiqueta-color">Color: <span id="colorNombre"></span></p>
+            <div class="colores" id="listaColores"></div>
+            <p class="etiqueta-color">Acabado</p>
+            <div class="largos" id="listaAcabados"></div>
             <a class="boton" href="#turnos" id="elegirForma">Quiero esta forma</a>
           </div>
         </div>
@@ -321,7 +339,17 @@
       {n:"Ballerina", d:"Estilo coffin: lados rectos y punta plana. Muy pedida para nail art.", p:"M12 86V40L20 8H40L48 40V86Z"}
     ];
     const LARGOS = ["Corto","Medio","Largo"];
-    let formaSel = 0, largoSel = 1;
+    const COLORES = [
+      {n:"Rosa", c:"#e8a0b8"}, {n:"Nude", c:"#e3c1a8"}, {n:"Rojo", c:"#c0262d"},
+      {n:"Bordó", c:"#6e1f2f"}, {n:"Blanco", c:"#f7f3f0"}, {n:"Lila", c:"#b9a1d6"},
+      {n:"Celeste", c:"#a9d3ea"}, {n:"Verde", c:"#8fb59a"}, {n:"Negro", c:"#2b2528"},
+      {n:"Dorado", c:"#d4af6a"}
+    ];
+    const ACABADOS = [
+      {n:"Brillante", f:"url(#gBrillo)"}, {n:"Mate", f:"rgba(120,110,115,.2)"},
+      {n:"Glitter", f:"url(#pGlitter)"}, {n:"Ojo de gato", f:"url(#gGato)"}
+    ];
+    let formaSel = 0, largoSel = 1, colorSel = 0, acabadoSel = 0;
 
     function pintarFormas() {
       document.getElementById("listaFormas").innerHTML = FORMAS.map((f,i) =>
@@ -329,16 +357,27 @@
           <svg viewBox="0 0 60 90" aria-hidden="true"><path d="${f.p}"/></svg><span>${f.n}</span></button>`).join("");
       document.getElementById("listaLargos").innerHTML = LARGOS.map((l,i) =>
         `<button type="button" class="largo ${i===largoSel?"activo":""}" data-l="${i}">${l}</button>`).join("");
-      const f = FORMAS[formaSel];
+      document.getElementById("listaColores").innerHTML = COLORES.map((c,i) =>
+        `<button type="button" class="color ${i===colorSel?"activo":""}" data-c="${i}" style="background:${c.c}" aria-label="${c.n}" title="${c.n}"></button>`).join("");
+      document.getElementById("listaAcabados").innerHTML = ACABADOS.map((a,i) =>
+        `<button type="button" class="acabado ${i===acabadoSel?"activo":""}" data-a="${i}">${a.n}</button>`).join("");
+      const f = FORMAS[formaSel], col = COLORES[colorSel], aca = ACABADOS[acabadoSel];
       document.getElementById("formaGrandePath").setAttribute("d", f.p);
+      const capa = document.getElementById("acabadoPath");
+      capa.setAttribute("d", f.p);
+      capa.setAttribute("fill", aca.f);
+      document.getElementById("formaGrandePath").closest("svg").style.setProperty("--una", col.c);
       document.getElementById("formaNombre").textContent = f.n;
       document.getElementById("formaDesc").textContent = f.d;
-      document.getElementById("forma").value = f.n + " · largo " + LARGOS[largoSel].toLowerCase();
+      document.getElementById("colorNombre").textContent = col.n;
+      document.getElementById("forma").value = f.n + " · largo " + LARGOS[largoSel].toLowerCase() + " · color " + col.n.toLowerCase() + " · acabado " + aca.n.toLowerCase();
     }
     document.getElementById("formas").addEventListener("click", e => {
-      const bf = e.target.closest(".forma"), bl = e.target.closest(".largo");
+      const bf = e.target.closest(".forma"), bl = e.target.closest(".largo"), bc = e.target.closest(".color"), ba = e.target.closest(".acabado");
       if (bf) { formaSel = +bf.dataset.i; pintarFormas(); }
       if (bl) { largoSel = +bl.dataset.l; pintarFormas(); }
+      if (bc) { colorSel = +bc.dataset.c; pintarFormas(); }
+      if (ba) { acabadoSel = +ba.dataset.a; pintarFormas(); }
     });
     pintarFormas();
 
