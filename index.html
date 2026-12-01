@@ -241,6 +241,39 @@ footer p{color:#e7dfd1;font-size:.9rem}
   100%{transform:translateY(105vh) rotate(360deg);opacity:0}
 }
 
+/* NUEVO: PAPÁ NOEL CON TRINEO */
+.papa-noel{
+  position:fixed;
+  top:88px;
+  left:0;
+  z-index:31;
+  white-space:nowrap;
+  pointer-events:none;
+  font-size:clamp(25px,4vw,37px);
+  line-height:1;
+  opacity:0;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));
+  animation:paseoPapaNoel 30s linear infinite;
+}
+
+@keyframes paseoPapaNoel{
+  0%{
+    transform:translateX(-250px);
+    opacity:0;
+  }
+  2%{
+    opacity:1;
+  }
+  25%{
+    transform:translateX(calc(100vw + 250px));
+    opacity:1;
+  }
+  27%,100%{
+    transform:translateX(calc(100vw + 250px));
+    opacity:0;
+  }
+}
+
 @media(max-width:760px){
   .barra{padding:12px 0;align-items:flex-start;flex-direction:column;gap:9px}
   .marca{font-size:1.12rem}
@@ -259,11 +292,22 @@ footer p{color:#e7dfd1;font-size:.9rem}
   .fotos img{height:240px}
   .fotos img:last-child{grid-column:span 2;height:290px}
   .reserva-panel{padding:24px}
+
+  /* Papá Noel más pequeño en celulares */
+  .papa-noel{
+    top:115px;
+    font-size:25px;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<!-- NUEVO: ANIMACIÓN DE PAPÁ NOEL -->
+<div class="papa-noel" aria-hidden="true">
+  🦌 🦌 🎅🏻🛷
+</div>
 
 <header>
 <div class="contenedor barra">
