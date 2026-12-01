@@ -1,400 +1,817 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8e8ee">
-  <meta name="description" content="Manicuría y nail art. Consultá servicios y reservá tu turno por WhatsApp.">
-  <title>Nails Studio | Turnos</title>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Giuliana | Uñas y Nail Art">
-  <meta property="og:description" content="Semipermanente, soft gel y kapping. Mirá las promos y reservá tu turno por WhatsApp.">
-  <meta property="og:image" content="https://giulianamore.vercel.app/Portada.jpg">
-  <meta property="og:url" content="https://giulianamore.vercel.app/">
-  <meta name="twitter:card" content="summary_large_image">
-  <style>
-    :root{
-      --rosa:#c87591; --rosa-oscuro:#9f4e6b; --rosa-claro:#f8e8ee;
-      --crema:#fffaf8; --texto:#382b31; --suave:#786a70; --blanco:#fff;
-      --sombra:0 14px 40px rgba(112,62,82,.12);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--crema);color:var(--texto);line-height:1.6}
-    a{color:inherit;text-decoration:none}
-    img{display:block;max-width:100%}
-    .contenedor{width:min(1100px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:10;background:rgba(255,250,248,.94);backdrop-filter:blur(12px);border-bottom:1px solid #f0dce3}
-    .barra{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .marca{font-family:Georgia,serif;font-size:1.45rem;color:var(--rosa-oscuro);font-weight:bold}
-    nav{display:flex;align-items:center;gap:24px;font-size:.94rem}
-    nav a:hover{color:var(--rosa-oscuro)}
-    .boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--rosa);color:white;padding:13px 21px;border-radius:999px;font-weight:700;border:0;cursor:pointer;transition:.2s}
-    .boton:hover{background:var(--rosa-oscuro);transform:translateY(-2px)}
-    .boton.secundario{background:white;color:var(--rosa-oscuro);border:1px solid #e8c5d1}
-    .hero{padding:68px 0 58px;background:linear-gradient(120deg,#f8e8ee 0%,#fff8f5 62%,#f4dce5 100%);overflow:hidden}
-    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px}
-    .eyebrow{color:var(--rosa-oscuro);font-size:.8rem;letter-spacing:.17em;text-transform:uppercase;font-weight:800}
-    h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.12}
-    h1{font-size:clamp(2.7rem,6vw,4.7rem);margin:14px 0 18px}
-    h1 span{color:var(--rosa-oscuro);font-style:italic}
-    .hero p{color:var(--suave);font-size:1.08rem;max-width:510px}
-    .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-    .hero-foto{height:430px;border-radius:48% 48% 18px 18px;overflow:hidden;box-shadow:var(--sombra);background:#efd5df}
-    .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
-    section{padding:76px 0}
-    .encabezado{text-align:center;max-width:650px;margin:0 auto 36px}
-    .encabezado h2{font-size:clamp(2rem,4vw,3rem);margin:9px 0 12px}
-    .encabezado p{color:var(--suave);margin:0}
-    .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .servicio{background:white;padding:25px;border:1px solid #f1e1e6;border-radius:18px;box-shadow:var(--sombra)}
-    .servicio .icono{font-size:1.7rem}
-    .servicio h3{margin:10px 0 5px;font-family:Georgia,serif;font-size:1.35rem}
-    .servicio p{margin:0;color:var(--suave);font-size:.94rem;min-height:48px}
-    .precio{display:block;color:var(--rosa-oscuro);font-weight:800;margin-top:16px}
-    .nota{text-align:center;color:var(--suave);font-size:.88rem;margin-top:20px}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c2b">
+<meta name="description" content="Giuliana - Feliz Navidad. Manicuría, nail art y turnos por WhatsApp.">
+<title>Giuliana | Feliz Navidad</title>
 
-    /* Selector de forma de uña */
-    .formas{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-    .forma{background:#fff;border:2px solid #f1e1e6;border-radius:16px;padding:14px 6px;cursor:pointer;font:inherit;color:var(--texto);text-align:center;transition:.2s}
-    .forma:hover{transform:translateY(-3px)}
-    .forma svg{width:42px;height:64px;fill:#f3c9d7;stroke:var(--rosa-oscuro);stroke-width:2;stroke-linejoin:round;transition:.2s}
-    .forma span{display:block;font-weight:700;font-size:.82rem;margin-top:8px}
-    .forma.activa{border-color:var(--rosa);background:var(--rosa-claro)}
-    .forma.activa svg{fill:var(--rosa)}
-    .detalle-forma{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;background:#fff;border:1px solid #f1e1e6;border-radius:22px;box-shadow:var(--sombra);padding:26px;margin-top:22px}
-    .detalle-forma svg{width:110px;height:165px;margin:auto;display:block;fill:var(--una,var(--rosa));stroke:var(--rosa-oscuro);stroke-width:2;stroke-linejoin:round;transition:fill .25s}
-    .detalle-forma h3{font-family:Georgia,serif;font-size:1.6rem;margin:0 0 4px}
-    .detalle-forma p{color:var(--suave);margin:0 0 14px}
-    .largos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-    .largo,.acabado{border:1px solid #e8c5d1;background:#fff;color:var(--rosa-oscuro);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
-    .largo.activo,.acabado.activo{background:var(--rosa-oscuro);color:#fff;border-color:var(--rosa-oscuro)}
-    .etiqueta-color{font-weight:700;font-size:.88rem;margin:0 0 8px;color:var(--texto)}
-    .etiqueta-color span{color:var(--rosa-oscuro)}
-    .colores{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-    .color{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d9c3cb;cursor:pointer;padding:0;transition:.2s}
-    .color:hover{transform:scale(1.12)}
-    .color.activo{box-shadow:0 0 0 3px var(--rosa-oscuro)}
+<style>
+:root {
+  --verde:#174632;
+  --verde2:#0e3023;
+  --rojo:#a52c3d;
+  --rojo2:#7d1d2c;
+  --dorado:#c6a45d;
+  --crema:#fffaf0;
+  --blanco:#fff;
+  --texto:#34352d;
+  --suave:#77736a;
+  --sombra:0 12px 35px rgba(24,53,37,.13);
+}
 
-    .promos{background:linear-gradient(120deg,#f8e8ee,#fff8f5)}
-    .promo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:760px;margin:auto}
-    .promo{position:relative;background:white;padding:28px 24px;border:2px dashed #e8c5d1;border-radius:20px;text-align:center;box-shadow:var(--sombra)}
-    .promo .etiqueta{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--rosa-oscuro);color:white;font-size:.72rem;font-weight:800;letter-spacing:.12em;padding:5px 14px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
-    .promo h3{font-family:Georgia,serif;font-size:1.45rem;margin:10px 0 2px}
-    .promo .para{color:var(--suave);font-size:.92rem;margin:0}
-    .promo .precio-promo{font-family:Georgia,serif;font-size:2.4rem;color:var(--rosa-oscuro);font-weight:700;margin:8px 0 16px}
-    .promo .boton{width:100%}
-    .galeria{background:#fbf0f3}
-    .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .fotos img{width:100%;height:380px;object-fit:cover;border-radius:17px;box-shadow:var(--sombra)}
-    .reserva-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-    .reserva-panel{background:var(--rosa-claro);padding:34px;border-radius:24px}
-    .reserva-panel h2{font-size:2.4rem;margin:8px 0 14px}
-    .reserva-panel p{color:var(--suave)}
-    .datos{display:grid;gap:13px;margin:22px 0;color:var(--suave)}
-    .botones-panel{display:flex;flex-wrap:wrap;gap:10px}
-    .formulario{background:white;padding:28px;border-radius:22px;box-shadow:var(--sombra);border:1px solid #f1e1e6}
-    label{display:block;font-weight:700;font-size:.9rem;margin:13px 0 6px}
-    input,select,textarea{width:100%;padding:13px;border:1px solid #e6d5dc;border-radius:11px;font:inherit;background:#fffdfd;color:var(--texto)}
-    input:focus,select:focus,textarea:focus{outline:2px solid #e7b8c9;border-color:var(--rosa)}
-    .formulario .boton{width:100%;margin-top:18px}
-    footer{background:#382b31;color:#fff;padding:28px 0;text-align:center}
-    footer p{margin:5px;color:#eadde2;font-size:.9rem}
-    .wa-flotante{position:fixed;right:18px;bottom:18px;z-index:20;background:#25D366;color:white;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.65rem;box-shadow:0 8px 25px #0003}
-    .wa-flotante:hover{transform:scale(1.06)}
-    @media(max-width:760px){
-      .barra{padding:12px 0;align-items:flex-start;flex-direction:column;gap:10px}
-      nav{width:100%;gap:16px;overflow-x:auto;padding-bottom:4px;font-size:.88rem}
-      nav a{white-space:nowrap}
-      .hero{padding:42px 0}
-      .hero-grid,.reserva-grid{grid-template-columns:1fr}
-      .hero-foto{height:380px;max-width:520px;width:100%;margin:auto}
-      section{padding:55px 0}
-      .servicios{grid-template-columns:1fr}
-      .servicio p{min-height:0}
-      .formas{grid-template-columns:repeat(3,1fr)}
-      .detalle-forma{grid-template-columns:1fr;text-align:center}
-      .largos{justify-content:center}
-      .promo-grid{grid-template-columns:1fr;gap:26px}
-      .fotos{grid-template-columns:repeat(2,1fr);gap:10px}
-      .fotos img{height:250px}
-      .fotos img:last-child{grid-column:span 2;height:300px}
-      .reserva-panel{padding:25px}
-    }
-  </style>
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--crema);
+  color:var(--texto);
+  line-height:1.6;
+}
+a {text-decoration:none;color:inherit}
+img {display:block;max-width:100%}
+.contenedor {width:min(1100px,92%);margin:auto}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(14,48,35,.97);
+  color:white;
+  border-bottom:2px solid var(--dorado);
+  backdrop-filter:blur(12px);
+}
+.barra {
+  min-height:75px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.marca {
+  font-family:Georgia,serif;
+  font-size:1.3rem;
+  font-weight:bold;
+  color:#f1d99e;
+  white-space:nowrap;
+}
+.marca span {color:white;font-size:.85rem}
+
+nav {
+  display:flex;
+  gap:20px;
+  align-items:center;
+  font-size:.9rem;
+}
+nav a:hover {color:#e6c77d}
+
+.boton {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--rojo);
+  color:white;
+  padding:13px 21px;
+  border-radius:30px;
+  font-weight:700;
+  border:1px solid var(--dorado);
+  cursor:pointer;
+  transition:.2s;
+}
+.boton:hover {
+  background:var(--rojo2);
+  transform:translateY(-2px);
+}
+.boton.secundario {
+  background:var(--verde);
+  border-color:var(--dorado);
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  padding:70px 0;
+  color:white;
+  background:
+    radial-gradient(circle at 10% 15%,#ffffff17 2px,transparent 3px),
+    linear-gradient(135deg,#103323,#245a3c 55%,#103323);
+}
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:45px;
+}
+.eyebrow {
+  color:var(--dorado);
+  font-size:.8rem;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  font-weight:800;
+}
+h1,h2 {
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:500;
+  line-height:1.15;
+}
+h1 {font-size:clamp(2.7rem,6vw,4.5rem);margin:15px 0}
+h1 span {color:#f0d28a;font-style:italic}
+.hero p {font-size:1.08rem;color:#f2e9d9}
+.acciones {display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+
+.hero-foto {
+  height:430px;
+  border-radius:48% 48% 18px 18px;
+  overflow:hidden;
+  border:4px solid var(--dorado);
+  box-shadow:0 15px 40px #0005;
+  background:#e6d7bd;
+}
+.hero-foto img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 60%;
+}
+
+section {padding:75px 0}
+.encabezado {
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 36px;
+}
+.encabezado h2 {
+  font-size:clamp(2rem,4vw,3rem);
+  color:var(--verde);
+  margin:10px 0;
+}
+.encabezado p {color:var(--suave);margin:0}
+
+.servicios {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.servicio {
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  border:1px solid #e3d3ad;
+  border-top:4px solid var(--rojo);
+  box-shadow:var(--sombra);
+}
+.servicio .icono {font-size:1.8rem}
+.servicio h3 {
+  font-family:Georgia,serif;
+  font-size:1.35rem;
+  color:var(--verde);
+}
+.servicio p {color:var(--suave);font-size:.94rem}
+.precio {
+  display:block;
+  color:var(--rojo);
+  font-weight:800;
+  margin-top:15px;
+}
+.nota {text-align:center;color:var(--suave);margin-top:20px}
+
+/* Formas de uñas */
+.formas {
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:12px;
+}
+.forma {
+  background:white;
+  border:2px solid #e6d8b9;
+  border-radius:15px;
+  padding:12px 5px;
+  cursor:pointer;
+  font:inherit;
+  text-align:center;
+  color:var(--verde);
+}
+.forma svg {
+  width:42px;
+  height:64px;
+  fill:#e6c7b4;
+  stroke:var(--verde);
+  stroke-width:2;
+}
+.forma span {display:block;font-size:.82rem;font-weight:bold}
+.forma.activa {background:#e5eee5;border-color:var(--dorado)}
+
+.detalle-forma {
+  display:grid;
+  grid-template-columns:150px 1fr;
+  gap:25px;
+  align-items:center;
+  background:white;
+  border:1px solid #e3d3ad;
+  border-radius:20px;
+  padding:25px;
+  margin-top:22px;
+  box-shadow:var(--sombra);
+}
+.detalle-forma svg {
+  width:110px;
+  height:165px;
+  margin:auto;
+  display:block;
+  fill:var(--una,var(--rojo));
+  stroke:var(--verde);
+  stroke-width:2;
+}
+.detalle-forma h3 {
+  font-family:Georgia,serif;
+  font-size:1.6rem;
+  color:var(--verde);
+  margin:0;
+}
+.detalle-forma p {color:var(--suave)}
+.largos,.colores {display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.largo,.acabado {
+  background:white;
+  color:var(--verde);
+  border:1px solid var(--dorado);
+  border-radius:30px;
+  padding:8px 15px;
+  cursor:pointer;
+  font:inherit;
+  font-size:.88rem;
+  font-weight:bold;
+}
+.largo.activo,.acabado.activo {
+  background:var(--verde);
+  color:white;
+}
+.color {
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:2px solid white;
+  box-shadow:0 0 0 1px #b7a88a;
+  cursor:pointer;
+}
+.color.activo {box-shadow:0 0 0 3px var(--dorado)}
+.etiqueta-color {font-weight:bold;font-size:.9rem}
+.etiqueta-color span {color:var(--rojo)}
+
+/* Promociones */
+.promos {
+  background:linear-gradient(140deg,#153e2c,#24563a);
+}
+.promos .encabezado h2 {color:#f1d99e}
+.promos .encabezado p {color:#f2e9d9}
+.promo-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  max-width:760px;
+  margin:auto;
+}
+.promo {
+  background:var(--crema);
+  padding:30px 24px;
+  border:2px solid var(--dorado);
+  border-radius:20px;
+  text-align:center;
+  box-shadow:var(--sombra);
+}
+.promo .etiqueta {
+  display:inline-block;
+  background:var(--rojo);
+  color:white;
+  padding:5px 15px;
+  border-radius:30px;
+  font-size:.75rem;
+  font-weight:bold;
+}
+.promo h3 {
+  font-family:Georgia,serif;
+  font-size:1.5rem;
+  color:var(--verde);
+}
+.promo .para {color:var(--suave)}
+.precio-promo {
+  font-family:Georgia,serif;
+  font-size:2.4rem;
+  color:var(--rojo);
+  font-weight:bold;
+  margin:10px;
+}
+.promo .boton {width:100%}
+
+/* Galería */
+.galeria {background:#f4eee1}
+.fotos {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.fotos img {
+  width:100%;
+  height:380px;
+  object-fit:cover;
+  border-radius:18px;
+  border:3px solid var(--dorado);
+  box-shadow:var(--sombra);
+}
+
+/* Reservas */
+.reserva-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+.reserva-panel {
+  background:var(--verde);
+  color:white;
+  padding:32px;
+  border-radius:22px;
+  border:2px solid var(--dorado);
+}
+.reserva-panel h2 {font-size:2.4rem;color:#f1d99e}
+.reserva-panel p {color:#eee5d7}
+.datos {display:grid;gap:13px;margin:22px 0}
+.datos div {color:#eee5d7}
+.botones-panel {display:flex;flex-wrap:wrap;gap:10px}
+
+.formulario {
+  background:white;
+  padding:28px;
+  border-radius:20px;
+  box-shadow:var(--sombra);
+  border:1px solid #e3d3ad;
+}
+.formulario h3 {
+  font-family:Georgia,serif;
+  color:var(--verde);
+  font-size:1.5rem;
+}
+label {
+  display:block;
+  font-weight:bold;
+  font-size:.9rem;
+  margin:13px 0 6px;
+}
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #d9cfb8;
+  border-radius:10px;
+  font:inherit;
+  background:#fffdf9;
+  color:var(--texto);
+}
+input:focus,select:focus,textarea:focus {
+  outline:2px solid #d9c18c;
+}
+.formulario .boton {width:100%;margin-top:18px}
+
+/* Pie */
+footer {
+  background:var(--verde2);
+  color:white;
+  padding:30px 0;
+  text-align:center;
+  border-top:3px solid var(--dorado);
+}
+footer strong {
+  font-family:Georgia,serif;
+  color:#f1d99e;
+  font-size:1.3rem;
+}
+footer p {color:#e7dfd1;font-size:.9rem}
+
+.wa-flotante {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:25;
+  background:#25D366;
+  color:white;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:1.65rem;
+  box-shadow:0 8px 25px #0004;
+}
+
+/* Copos de nieve */
+.nieve {
+  position:fixed;
+  top:-20px;
+  z-index:30;
+  color:white;
+  pointer-events:none;
+  text-shadow:0 0 5px #b5a16d;
+  animation:caer linear infinite;
+}
+@keyframes caer {
+  0% {transform:translateY(-20px) rotate(0deg);opacity:0}
+  10% {opacity:.8}
+  90% {opacity:.8}
+  100% {transform:translateY(105vh) rotate(360deg);opacity:0}
+}
+
+@media(max-width:760px) {
+  .barra {
+    padding:12px 0;
+    align-items:flex-start;
+    flex-direction:column;
+    gap:9px;
+  }
+  .marca {font-size:1.12rem}
+  nav {
+    width:100%;
+    overflow-x:auto;
+    gap:17px;
+    padding-bottom:5px;
+    font-size:.85rem;
+  }
+  nav a {white-space:nowrap}
+  .hero {padding:45px 0}
+  .hero-grid,.reserva-grid {grid-template-columns:1fr}
+  .hero-foto {height:360px;max-width:520px;width:100%;margin:auto}
+  section {padding:55px 0}
+  .servicios {grid-template-columns:1fr}
+  .formas {grid-template-columns:repeat(3,1fr)}
+  .detalle-forma {grid-template-columns:1fr;text-align:center}
+  .largos,.colores {justify-content:center}
+  .promo-grid {grid-template-columns:1fr;gap:25px}
+  .fotos {grid-template-columns:repeat(2,1fr);gap:10px}
+  .fotos img {height:240px}
+  .fotos img:last-child {grid-column:span 2;height:290px}
+  .reserva-panel {padding:24px}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="contenedor barra">
-      <a class="marca" href="#inicio" id="nombreMarca">Nails Studio</a>
-      <nav aria-label="Navegación principal">
-        <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#formas">Formas</a><a href="#promos">Promos</a><a href="#galeria">Galería</a><a href="#turnos">Turnos</a>
-      </nav>
+
+<header>
+  <div class="contenedor barra">
+    <a class="marca" href="#inicio">
+      Giuliana <span>· Feliz Navidad 🎄</span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#formas">Formas</a>
+      <a href="#promos">Promos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#turnos">Turnos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="contenedor hero-grid">
+    <div>
+      <div class="eyebrow">🎄 Edición especial de Navidad 🎄</div>
+      <h1>Esta Navidad, <span>brillá con tu estilo.</span></h1>
+      <p>Un mimo para tus manos, diseños únicos y detalles especiales para celebrar estas fiestas.</p>
+      <div class="acciones">
+        <a class="boton" href="#turnos">💬 Reservar turno</a>
+        <a class="boton secundario" href="#promos">Ver promociones</a>
+      </div>
     </div>
-  </header>
-
-  <main>
-    <section class="hero" id="inicio">
-      <div class="contenedor hero-grid">
-        <div>
-          <div class="eyebrow">Manicuría · Belleza · Nail art</div>
-          <h1>Un mimo para tus manos, <span>un estilo para vos.</span></h1>
-          <p>Diseños delicados, detalles que enamoran y un espacio pensado para que disfrutes tu momento.</p>
-          <div class="acciones">
-            <a class="boton" href="#turnos">💬 Reservar por WhatsApp</a>
-            <a class="boton secundario" href="#promos">Ver promos</a>
-          </div>
-        </div>
-        <div class="hero-foto">
-          <img src="U%C3%B1as1.jpg" alt="Uñas con diseño animal print">
-        </div>
-      </div>
-    </section>
-
-    <section id="servicios">
-      <div class="contenedor">
-        <div class="encabezado">
-          <div class="eyebrow">Lo que hacemos</div>
-          <h2>Servicios y precios</h2>
-          <p>Elegí tu servicio y consultanos disponibilidad.</p>
-        </div>
-        <div class="servicios" id="listaServicios">
-          <article class="servicio"><div class="icono">🌸</div><h3>Esmaltado semipermanente</h3><p>Color parejo y brillo para lucir tus manos.</p><span class="precio">$12.000</span></article>
-          <article class="servicio"><div class="icono">🤍</div><h3>Soft Gel</h3><p>Extensión liviana y natural, con acabado impecable.</p><span class="precio">$20.000</span></article>
-          <article class="servicio"><div class="icono">💅</div><h3>Kapping</h3><p>Refuerzo para tus uñas naturales con el estilo que buscás.</p><span class="precio">$15.000</span></article>
-        </div>
-        <p class="nota">Consultá por diseños personalizados y nail art.</p>
-      </div>
-    </section>
-
-    <section id="formas">
-      <div class="contenedor">
-        <div class="encabezado">
-          <div class="eyebrow">Armá tu diseño</div>
-          <h2>Elegí la forma de tus uñas</h2>
-          <p>Tocá una forma y un largo, y lo agregamos a tu pedido de turno.</p>
-        </div>
-        <div class="formas" id="listaFormas"></div>
-        <div class="detalle-forma">
-          <svg viewBox="0 0 60 90" aria-hidden="true">
-            <defs>
-              <linearGradient id="gBrillo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
-              <linearGradient id="gGato" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
-              <pattern id="pGlitter" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1" fill="#fff"/><circle cx="8" cy="7" r="1.2" fill="#ffe9a8"/><circle cx="5" cy="11" r=".8" fill="#fff"/><circle cx="11" cy="1.5" r=".8" fill="#ffd6e6"/></pattern>
-            </defs>
-            <path id="formaGrandePath" d=""/>
-            <path id="acabadoPath" d="" stroke="none"/>
-          </svg>
-          <div>
-            <h3 id="formaNombre"></h3>
-            <p id="formaDesc"></p>
-            <div class="largos" id="listaLargos"></div>
-            <p class="etiqueta-color">Color: <span id="colorNombre"></span></p>
-            <div class="colores" id="listaColores"></div>
-            <p class="etiqueta-color">Acabado</p>
-            <div class="largos" id="listaAcabados"></div>
-            <a class="boton" href="#" id="elegirForma" target="_blank" rel="noopener">💬 Quiero esta forma</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="promos" id="promos">
-      <div class="contenedor">
-        <div class="encabezado">
-          <div class="eyebrow">Promociones</div>
-          <h2>Promos para 2 personas</h2>
-          <p>Venite con una amiga, tu mamá o tu pareja y aprovechá nuestros combos.</p>
-        </div>
-        <div class="promo-grid">
-          <article class="promo">
-            <span class="etiqueta">Promo · 2 personas</span>
-            <h3>2 Semipermanentes</h3>
-            <p class="para">Para dos personas</p>
-            <div class="precio-promo">$16.000</div>
-            <a class="boton" id="promo1" href="#" target="_blank" rel="noopener">Quiero esta promo</a>
-          </article>
-          <article class="promo">
-            <span class="etiqueta">Promo · 2 personas</span>
-            <h3>2 Soft Gel</h3>
-            <p class="para">Para dos personas</p>
-            <div class="precio-promo">$25.000</div>
-            <a class="boton" id="promo2" href="#" target="_blank" rel="noopener">Quiero esta promo</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="galeria" id="galeria">
-      <div class="contenedor">
-        <div class="encabezado">
-          <div class="eyebrow">Inspirate</div><h2>Nuestros trabajos</h2>
-          <p>Algunos de los diseños que realizamos. ¡Pedí el tuyo!</p>
-        </div>
-        <div class="fotos">
-          <img src="U%C3%B1as2.jpg" alt="Diseño de uñas 2" loading="lazy">
-          <img src="U%C3%B1as3.jpg" alt="Diseño de uñas 3" loading="lazy">
-          <img src="U%C3%B1as4.jpg" alt="Diseño de uñas 4" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <section id="turnos">
-      <div class="contenedor reserva-grid">
-        <div class="reserva-panel">
-          <div class="eyebrow">Tu momento empieza acá</div>
-          <h2>Reservá tu turno</h2>
-          <p>Completá tus datos y se abrirá WhatsApp con un mensaje listo para enviar. La reserva queda confirmada cuando te respondamos.</p>
-          <div class="datos">
-            <div>📍 <span id="ubicacion">Ubicación a confirmar</span></div>
-            <div>🕒 <span id="horarios">Horarios a confirmar</span></div>
-            <div>📱 Atención y reservas por WhatsApp</div>
-          </div>
-          <div class="botones-panel">
-            <a class="boton secundario" id="whatsappDirecto" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
-            <a class="boton secundario" id="mapaLink" href="#" target="_blank" rel="noopener">📍 Cómo llegar</a>
-          </div>
-        </div>
-        <form class="formulario" id="formTurno">
-          <h3 style="font-family:Georgia,serif;font-size:1.5rem;margin:0">Solicitar un turno</h3>
-          <label for="cliente">Tu nombre</label>
-          <input id="cliente" name="cliente" type="text" placeholder="Cómo te llamás" required>
-          <label for="servicio">Servicio</label>
-          <select id="servicio" name="servicio" required>
-            <option value="">Elegí un servicio</option>
-            <option>Esmaltado semipermanente</option><option>Soft gel</option><option>Kapping</option><option>Nail art</option>
-            <option>Promo: 2 semipermanentes ($16.000, para 2 personas)</option>
-            <option>Promo: 2 soft gel ($25.000, para 2 personas)</option>
-            <option>Otro / consultar</option>
-          </select>
-          <label for="forma">Forma y largo de uña</label>
-          <input id="forma" name="forma" type="text" placeholder="Elegila arriba en «Formas» (opcional)" readonly>
-          <label for="fecha">Fecha preferida</label>
-          <input id="fecha" name="fecha" type="date">
-          <label for="hora">Horario preferido</label>
-          <select id="hora" name="hora">
-            <option value="">A convenir</option><option>Mañana</option><option>Mediodía</option><option>Tarde</option>
-          </select>
-          <label for="mensaje">Mensaje (opcional)</label>
-          <textarea id="mensaje" name="mensaje" rows="3" placeholder="Contanos qué diseño tenés en mente"></textarea>
-          <button class="boton" type="submit">Enviar solicitud por WhatsApp</button>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="contenedor">
-      <strong id="nombrePie">Nails Studio</strong>
-      <p>Gracias por elegirnos ♡</p>
-      <p>© <span id="anio"></span> · Todos los derechos reservados</p>
+    <div class="hero-foto">
+      <img src="U%C3%B1as1.jpg" alt="Diseño de uñas de Giuliana">
     </div>
-  </footer>
-  <a class="wa-flotante" id="whatsappFlotante" href="#" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">☏</a>
+  </div>
+</section>
 
-  <script>
-    const CONFIG = {
-      nombre: "Giuliana",
-      whatsapp: "5492616425626",
-      ubicacion: "San José, Guaymallén",
-      horarios: "Consultar disponibilidad por WhatsApp",
-      mapa: "https://www.google.com/maps?q=-32.8898239,-68.824234"
-    };
+<section id="servicios">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div class="eyebrow">✨ Nuestros servicios ✨</div>
+      <h2>Servicios y precios</h2>
+      <p>Elegí tu servicio y consultanos disponibilidad.</p>
+    </div>
 
-    document.title = CONFIG.nombre + " | Turnos";
-    document.getElementById("nombreMarca").textContent = CONFIG.nombre;
-    document.getElementById("nombrePie").textContent = CONFIG.nombre;
-    document.getElementById("ubicacion").textContent = CONFIG.ubicacion;
-    document.getElementById("horarios").textContent = CONFIG.horarios;
-    document.getElementById("mapaLink").href = CONFIG.mapa;
-    document.getElementById("anio").textContent = new Date().getFullYear();
+    <div class="servicios">
+      <article class="servicio">
+        <div class="icono">🌹</div>
+        <h3>Esmaltado semipermanente</h3>
+        <p>Color parejo y brillo para lucir tus manos.</p>
+        <span class="precio">$12.000</span>
+      </article>
+      <article class="servicio">
+        <div class="icono">🤍</div>
+        <h3>Soft Gel</h3>
+        <p>Extensión liviana y natural, con acabado impecable.</p>
+        <span class="precio">$20.000</span>
+      </article>
+      <article class="servicio">
+        <div class="icono">💅</div>
+        <h3>Kapping</h3>
+        <p>Refuerzo para tus uñas naturales con el estilo que buscás.</p>
+        <span class="precio">$15.000</span>
+      </article>
+    </div>
+    <p class="nota">Consultá por diseños personalizados y nail art.</p>
+  </div>
+</section>
 
-    function enlaceWhatsApp(mensaje) {
-      const numeroValido = /^549\d{10}$/.test(CONFIG.whatsapp);
-      if (!numeroValido) {
-        alert("Primero tenés que configurar tu número de WhatsApp en el código HTML, en CONFIG.whatsapp.");
-        return null;
-      }
-      return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(mensaje);
-    }
+<section id="formas">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div class="eyebrow">💅 Personalizá tu diseño</div>
+      <h2>Elegí la forma de tus uñas</h2>
+      <p>Tocá una forma, un largo, un color y un acabado.</p>
+    </div>
 
-    function configurarEnlace(id, mensaje) {
-      const url = enlaceWhatsApp(mensaje);
-      const elemento = document.getElementById(id);
-      if (url) elemento.href = url;
-      else elemento.href = "#turnos";
-    }
-    configurarEnlace("whatsappDirecto", "Hola! Quisiera consultar por un turno.");
-    configurarEnlace("whatsappFlotante", "Hola! Quisiera consultar por sus servicios y turnos.");
-    configurarEnlace("promo1", "Hola! Quisiera reservar la promo de 2 semipermanentes a $16.000 (para 2 personas).");
-    configurarEnlace("promo2", "Hola! Quisiera reservar la promo de 2 soft gel a $25.000 (para 2 personas).");
+    <div class="formas" id="listaFormas"></div>
 
-    /* Selector de forma de uña */
-    const FORMAS = [
-      {n:"Cuadrada", d:"Recta, con puntas rectas. Moderna, resistente y fácil de mantener.", p:"M12 86V14Q12 10 16 10H44Q48 10 48 14V86Z"},
-      {n:"Redonda", d:"Punta suave y redondeada. Natural, cómoda y ideal para el día a día.", p:"M12 86V32Q12 10 30 10Q48 10 48 32V86Z"},
-      {n:"Ovalada", d:"Alargada y delicada, estiliza los dedos.", p:"M12 86V36Q12 6 30 6Q48 6 48 36V86Z"},
-      {n:"Almendra", d:"Se afina hacia la punta como una almendra. Elegante y femenina.", p:"M12 86V44Q14 22 30 4Q46 22 48 44V86Z"},
-      {n:"En punta", d:"Stiletto: punta bien afilada. Para un look audaz y llamativo.", p:"M12 86V52L30 2L48 52V86Z"},
-      {n:"Ballerina", d:"Estilo coffin: lados rectos y punta plana. Muy pedida para nail art.", p:"M12 86V40L20 8H40L48 40V86Z"}
-    ];
-    const LARGOS = ["Corto","Medio","Largo"];
-    const COLORES = [
-      {n:"Rosa", c:"#e8a0b8"}, {n:"Nude", c:"#e3c1a8"}, {n:"Rojo", c:"#c0262d"},
-      {n:"Bordó", c:"#6e1f2f"}, {n:"Blanco", c:"#f7f3f0"}, {n:"Lila", c:"#b9a1d6"},
-      {n:"Celeste", c:"#a9d3ea"}, {n:"Verde", c:"#8fb59a"}, {n:"Negro", c:"#2b2528"},
-      {n:"Dorado", c:"#d4af6a"}
-    ];
-    const ACABADOS = [
-      {n:"Brillante", f:"url(#gBrillo)"}, {n:"Mate", f:"rgba(120,110,115,.2)"},
-      {n:"Glitter", f:"url(#pGlitter)"}, {n:"Ojo de gato", f:"url(#gGato)"}
-    ];
-    let formaSel = 0, largoSel = 1, colorSel = 0, acabadoSel = 0;
+    <div class="detalle-forma">
+      <svg viewBox="0 0 60 90" aria-hidden="true">
+        <path id="formaGrandePath"></path>
+        <path id="acabadoPath" stroke="none"></path>
+      </svg>
+      <div>
+        <h3 id="formaNombre"></h3>
+        <p id="formaDesc"></p>
+        <div class="largos" id="listaLargos"></div>
+        <p class="etiqueta-color">Color: <span id="colorNombre"></span></p>
+        <div class="colores" id="listaColores"></div>
+        <p class="etiqueta-color">Acabado</p>
+        <div class="largos" id="listaAcabados"></div>
+        <a class="boton" href="#" id="elegirForma" target="_blank" rel="noopener">💬 Quiero esta forma</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    function pintarFormas() {
-      document.getElementById("listaFormas").innerHTML = FORMAS.map((f,i) =>
-        `<button type="button" class="forma ${i===formaSel?"activa":""}" data-i="${i}" aria-pressed="${i===formaSel}">
-          <svg viewBox="0 0 60 90" aria-hidden="true"><path d="${f.p}"/></svg><span>${f.n}</span></button>`).join("");
-      document.getElementById("listaLargos").innerHTML = LARGOS.map((l,i) =>
-        `<button type="button" class="largo ${i===largoSel?"activo":""}" data-l="${i}">${l}</button>`).join("");
-      document.getElementById("listaColores").innerHTML = COLORES.map((c,i) =>
-        `<button type="button" class="color ${i===colorSel?"activo":""}" data-c="${i}" style="background:${c.c}" aria-label="${c.n}" title="${c.n}"></button>`).join("");
-      document.getElementById("listaAcabados").innerHTML = ACABADOS.map((a,i) =>
-        `<button type="button" class="acabado ${i===acabadoSel?"activo":""}" data-a="${i}">${a.n}</button>`).join("");
-      const f = FORMAS[formaSel], col = COLORES[colorSel], aca = ACABADOS[acabadoSel];
-      document.getElementById("formaGrandePath").setAttribute("d", f.p);
-      const capa = document.getElementById("acabadoPath");
-      capa.setAttribute("d", f.p);
-      capa.setAttribute("fill", aca.f);
-      document.getElementById("formaGrandePath").closest("svg").style.setProperty("--una", col.c);
-      document.getElementById("formaNombre").textContent = f.n;
-      document.getElementById("formaDesc").textContent = f.d;
-      document.getElementById("colorNombre").textContent = col.n;
-      document.getElementById("forma").value = f.n + " · largo " + LARGOS[largoSel].toLowerCase() + " · color " + col.n.toLowerCase() + " · acabado " + aca.n.toLowerCase();
-      const msjForma = "Hola! Quisiera solicitar un turno de uñas.\nForma de uña: " + document.getElementById("forma").value + "\n¿Me indican disponibilidad?";
-      document.getElementById("elegirForma").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msjForma);
-    }
-    document.getElementById("formas").addEventListener("click", e => {
-      const bf = e.target.closest(".forma"), bl = e.target.closest(".largo"), bc = e.target.closest(".color"), ba = e.target.closest(".acabado");
-      if (bf) { formaSel = +bf.dataset.i; pintarFormas(); }
-      if (bl) { largoSel = +bl.dataset.l; pintarFormas(); }
-      if (bc) { colorSel = +bc.dataset.c; pintarFormas(); }
-      if (ba) { acabadoSel = +ba.dataset.a; pintarFormas(); }
-    });
-    pintarFormas();
+<section class="promos" id="promos">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div class="eyebrow">🎁 Especial Navidad 🎁</div>
+      <h2>Promos para 2 personas</h2>
+      <p>Compartí un momento especial con una amiga, tu mamá o tu pareja.</p>
+    </div>
 
-    document.getElementById("formTurno").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const nombre = document.getElementById("cliente").value.trim();
-      const servicio = document.getElementById("servicio").value;
-      const forma = document.getElementById("forma").value || "A definir";
-      const fecha = document.getElementById("fecha").value || "A convenir";
-      const hora = document.getElementById("hora").value || "A convenir";
-      const detalle = document.getElementById("mensaje").value.trim() || "Sin detalles adicionales";
-      const mensaje = `Hola! Soy ${nombre}. Quisiera solicitar un turno.\nServicio: ${servicio}\nForma de uña: ${forma}\nFecha preferida: ${fecha}\nHorario: ${hora}\nMensaje: ${detalle}\n¿Me indican disponibilidad?`;
-      const url = enlaceWhatsApp(mensaje);
-      if (url) window.open(url, "_blank", "noopener");
-    });
-  </script>
+    <div class="promo-grid">
+      <article class="promo">
+        <span class="etiqueta">🎄 Promo para 2</span>
+        <h3>2 Semipermanentes</h3>
+        <p class="para">Para dos personas</p>
+        <div class="precio-promo">$16.000</div>
+        <a class="boton" id="promo1" href="#">Quiero esta promo</a>
+      </article>
+      <article class="promo">
+        <span class="etiqueta">🎄 Promo para 2</span>
+        <h3>2 Soft Gel</h3>
+        <p class="para">Para dos personas</p>
+        <div class="precio-promo">$25.000</div>
+        <a class="boton" id="promo2" href="#">Quiero esta promo</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div class="eyebrow">✨ Inspirate ✨</div>
+      <h2>Nuestros trabajos</h2>
+      <p>Algunos de nuestros diseños. ¡Elegí tu favorito!</p>
+    </div>
+    <div class="fotos">
+      <img src="U%C3%B1as2.jpg" alt="Diseño de uñas 2" loading="lazy">
+      <img src="U%C3%B1as3.jpg" alt="Diseño de uñas 3" loading="lazy">
+      <img src="U%C3%B1as4.jpg" alt="Diseño de uñas 4" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="turnos">
+  <div class="contenedor reserva-grid">
+    <div class="reserva-panel">
+      <div class="eyebrow">🎄 Tu momento especial</div>
+      <h2>Reservá tu turno</h2>
+      <p>Completá tus datos y se abrirá WhatsApp con un mensaje listo para enviar. La reserva queda confirmada cuando te respondamos.</p>
+
+      <div class="datos">
+        <div>📍 <span id="ubicacion">San José, Guaymallén</span></div>
+        <div>🕒 <span id="horarios">Consultar disponibilidad por WhatsApp</span></div>
+        <div>📱 Atención y reservas por WhatsApp</div>
+      </div>
+
+      <div class="botones-panel">
+        <a class="boton" id="whatsappDirecto" href="#">Abrir WhatsApp</a>
+        <a class="boton secundario" id="mapaLink" href="#" target="_blank" rel="noopener">📍 Cómo llegar</a>
+      </div>
+    </div>
+
+    <form class="formulario" id="formTurno">
+      <h3>🎁 Solicitar un turno</h3>
+
+      <label for="cliente">Tu nombre</label>
+      <input id="cliente" type="text" placeholder="Cómo te llamás" required>
+
+      <label for="servicio">Servicio</label>
+      <select id="servicio" required>
+        <option value="">Elegí un servicio</option>
+        <option>Esmaltado semipermanente</option>
+        <option>Soft gel</option>
+        <option>Kapping</option>
+        <option>Nail art</option>
+        <option>Promo: 2 semipermanentes ($16.000, para 2 personas)</option>
+        <option>Promo: 2 soft gel ($25.000, para 2 personas)</option>
+        <option>Otro / consultar</option>
+      </select>
+
+      <label for="forma">Forma y largo de uña</label>
+      <input id="forma" type="text" placeholder="Elegila arriba en Formas (opcional)" readonly>
+
+      <label for="fecha">Fecha preferida</label>
+      <input id="fecha" type="date">
+
+      <label for="hora">Horario preferido</label>
+      <select id="hora">
+        <option value="">A convenir</option>
+        <option>Mañana</option>
+        <option>Mediodía</option>
+        <option>Tarde</option>
+      </select>
+
+      <label for="mensaje">Mensaje (opcional)</label>
+      <textarea id="mensaje" rows="3" placeholder="Contanos qué diseño tenés en mente"></textarea>
+
+      <button class="boton" type="submit">Enviar solicitud por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="contenedor">
+    <strong>Giuliana · Feliz Navidad 🎄</strong>
+    <p>Gracias por elegirnos ♡</p>
+    <p>© <span id="anio"></span> · Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<a class="wa-flotante" id="whatsappFlotante" href="#" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">☏</a>
+
+<script>
+const CONFIG = {
+  nombre: "Giuliana",
+  whatsapp: "5492616425626",
+  ubicacion: "San José, Guaymallén",
+  horarios: "Consultar disponibilidad por WhatsApp",
+  mapa: "https://www.google.com/maps?q=-32.8898239,-68.824234"
+};
+
+document.title = CONFIG.nombre + " | Feliz Navidad";
+document.getElementById("anio").textContent = new Date().getFullYear();
+document.getElementById("ubicacion").textContent = CONFIG.ubicacion;
+document.getElementById("horarios").textContent = CONFIG.horarios;
+document.getElementById("mapaLink").href = CONFIG.mapa;
+
+function enlaceWhatsApp(mensaje) {
+  if (!/^549\d{10}$/.test(CONFIG.whatsapp)) {
+    alert("Revisá el número de WhatsApp en CONFIG.");
+    return null;
+  }
+  return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(mensaje);
+}
+
+function configurarEnlace(id,mensaje) {
+  const url = enlaceWhatsApp(mensaje);
+  document.getElementById(id).href = url || "#turnos";
+}
+
+configurarEnlace("whatsappDirecto","Hola! Quisiera consultar por un turno.");
+configurarEnlace("whatsappFlotante","Hola! Quisiera consultar por sus servicios y turnos.");
+configurarEnlace("promo1","Hola! Quisiera reservar la promo de 2 semipermanentes a $16.000 para dos personas.");
+configurarEnlace("promo2","Hola! Quisiera reservar la promo de 2 soft gel a $25.000 para dos personas.");
+
+/* Selector de formas */
+const FORMAS = [
+ {n:"Cuadrada",d:"Recta, con puntas rectas. Moderna y resistente.",p:"M12 86V14Q12 10 16 10H44Q48 10 48 14V86Z"},
+ {n:"Redonda",d:"Punta suave y redondeada. Natural y cómoda.",p:"M12 86V32Q12 10 30 10Q48 10 48 32V86Z"},
+ {n:"Ovalada",d:"Alargada y delicada, estiliza los dedos.",p:"M12 86V36Q12 6 30 6Q48 6 48 36V86Z"},
+ {n:"Almendra",d:"Se afina hacia la punta. Elegante y femenina.",p:"M12 86V44Q14 22 30 4Q46 22 48 44V86Z"},
+ {n:"En punta",d:"Stiletto: punta bien afilada.",p:"M12 86V52L30 2L48 52V86Z"},
+ {n:"Ballerina",d:"Estilo coffin: lados rectos y punta plana.",p:"M12 86V40L20 8H40L48 40V86Z"}
+];
+
+const LARGOS = ["Corto","Medio","Largo"];
+const COLORES = [
+ {n:"Rosa",c:"#e8a0b8"},{n:"Nude",c:"#e3c1a8"},
+ {n:"Rojo",c:"#c0262d"},{n:"Bordó",c:"#6e1f2f"},
+ {n:"Blanco",c:"#f7f3f0"},{n:"Lila",c:"#b9a1d6"},
+ {n:"Celeste",c:"#a9d3ea"},{n:"Verde",c:"#8fb59a"},
+ {n:"Negro",c:"#2b2528"},{n:"Dorado",c:"#d4af6a"}
+];
+const ACABADOS = ["Brillante","Mate","Glitter","Ojo de gato"];
+
+let formaSel=0,largoSel=1,colorSel=0,acabadoSel=0;
+
+function pintarFormas() {
+  document.getElementById("listaFormas").innerHTML = FORMAS.map((f,i)=>
+    `<button type="button" class="forma ${i===formaSel?"activa":""}" data-i="${i}">
+    <svg viewBox="0 0 60 90"><path d="${f.p}"/></svg><span>${f.n}</span></button>`
+  ).join("");
+
+  document.getElementById("listaLargos").innerHTML=LARGOS.map((l,i)=>
+    `<button type="button" class="largo ${i===largoSel?"activo":""}" data-l="${i}">${l}</button>`
+  ).join("");
+
+  document.getElementById("listaColores").innerHTML=COLORES.map((c,i)=>
+    `<button type="button" class="color ${i===colorSel?"activo":""}" data-c="${i}" style="background:${c.c}" aria-label="${c.n}" title="${c.n}"></button>`
+  ).join("");
+
+  document.getElementById("listaAcabados").innerHTML=ACABADOS.map((a,i)=>
+    `<button type="button" class="acabado ${i===acabadoSel?"activo":""}" data-a="${i}">${a}</button>`
+  ).join("");
+
+  const f=FORMAS[formaSel], col=COLORES[colorSel], aca=ACABADOS[acabadoSel];
+
+  document.getElementById("formaGrandePath").setAttribute("d",f.p);
+  document.getElementById("formaGrandePath").closest("svg").style.setProperty("--una",col.c);
+
+  const capa=document.getElementById("acabadoPath");
+  capa.setAttribute("d",f.p);
+  capa.setAttribute("fill",aca==="Glitter"?"#ffffff55":aca==="Mate"?"#77777733":aca==="Ojo de gato"?"#ffffff77":"#ffffff33");
+
+  document.getElementById("formaNombre").textContent=f.n;
+  document.getElementById("formaDesc").textContent=f.d;
+  document.getElementById("colorNombre").textContent=col.n;
+
+  const valor=f.n+" · largo "+LARGOS[largoSel].toLowerCase()+
+    " · color "+col.n.toLowerCase()+" · acabado "+aca.toLowerCase();
+
+  document.getElementById("forma").value=valor;
+
+  const mensaje="Hola! Quisiera solicitar un turno.\nForma de uña: "+valor+"\n¿Me indican disponibilidad?";
+  document.getElementById("elegirForma").href=enlaceWhatsApp(mensaje)||"#turnos";
+}
+
+document.getElementById("formas").addEventListener("click",e=>{
+  const bf=e.target.closest(".forma");
+  const bl=e.target.closest(".largo");
+  const bc=e.target.closest(".color");
+  const ba=e.target.closest(".acabado");
+
+  if(bf) formaSel=Number(bf.dataset.i);
+  if(bl) largoSel=Number(bl.dataset.l);
+  if(bc) colorSel=Number(bc.dataset.c);
+  if(ba) acabadoSel=Number(ba.dataset.a);
+
+  if(bf||bl||bc||ba) pintarFormas();
+});
+
+pintarFormas();
+
+/* Formulario de turnos */
+document.getElementById("formTurno").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const nombre=document.getElementById("cliente").value.trim();
+  const servicio=document.getElementById("servicio").value;
+  const forma=document.getElementById("forma").value||"A definir";
+  const fecha=document.getElementById("fecha").value||"A convenir";
+  const hora=document.getElementById("hora").value||"A convenir";
+  const detalle=document.getElementById("mensaje").value.trim()||"Sin detalles adicionales";
+
+  const mensaje=`Hola! Soy ${nombre}. Quisiera solicitar un turno.
+Servicio: ${servicio}
+Forma de uña: ${forma}
+Fecha preferida: ${fecha}
+Horario: ${hora}
+Mensaje: ${detalle}
+¿Me indican disponibilidad?`;
+
+  const url=enlaceWhatsApp(mensaje);
+  if(url) window.open(url,"_blank","noopener");
+});
+
+/* Nieve decorativa */
+function crearNieve() {
+  const copo=document.createElement("div");
+  copo.className="nieve";
+  copo.textContent=["❄","❅","✧"][Math.floor(Math.random()*3)];
+  copo.style.left=Math.random()*100+"vw";
+  copo.style.fontSize=(10+Math.random()*13)+"px";
+  copo.style.animationDuration=(7+Math.random()*8)+"s";
+  document.body.appendChild(copo);
+  setTimeout(()=>copo.remove(),16000);
+}
+setInterval(crearNieve,700);
+</script>
+
 </body>
 </html>
